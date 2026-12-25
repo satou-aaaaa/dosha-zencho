@@ -1,0 +1,51 @@
+# CodeRabbit（GitHub アプリ）の設定。PR に2人目のレビューを付ける
+# （2026-10-18 satou さん承認。公開リポジトリは Open source プランで無料）。
+# 書式: https://docs.coderabbit.ai/reference/configuration
+language: ja-JP
+tone_instructions: "短く書く。指摘には、どの入力・どの手順でどう壊れるかを書く。好みの書き方・整形は指摘しない。"
+early_access: false
+reviews:
+  # chill: 細かい好みの指摘でエージェントの手を止めない
+  profile: chill
+  request_changes_workflow: false
+  high_level_summary: false
+  poem: false
+  review_status: true
+  collapse_walkthrough: true
+  sequence_diagrams: false
+  estimate_code_review_effort: false
+  related_issues: false
+  related_prs: false
+  suggested_labels: false
+  suggested_reviewers: false
+  auto_review:
+    enabled: true
+    # 既定は5：5回レビューしたあとのコミットは自動では読まれなくなる。ゲームの PR は修正を重ねるので止めない（0 = 止めない。2026-12-18 #345）
+    auto_pause_after_reviewed_commits: 0
+    # エージェントは下書きで作業するので、下書きのうちに見てもらう
+    drafts: true
+  # ひな形の写し（ゲームでは直さず shared-workflows の template/ で直して全部へ配るファイル）は、ゲームの PR では読ませない。
+  # ゲームの PR で指摘が出ても直せず、同じ指摘が新作ごとに shared-workflows の Issue へ溜まっていた（incidents/2026-12-18-template-copy-review-pileup.md）。
+  # 写しの正は shared-workflows の PR で読まれる。sw.js は game:begin〜game:end の中がゲームのものなので除かない。
+  # 見やすさ・共通部品・保存の部品は index.html の中の写しなのでファイルでは除けない（ひな形の側の PR で見る）
+  path_filters:
+    - "!transfer.js"
+    - "!transfer-qr.js"
+    - "!depth.js"
+    - "!qa/a11y.mjs"
+    - "!qa/transfer-check.mjs"
+    - "!qa/core-check.mjs"
+    - "!qa/sw-check.mjs"
+    - "!qa/depth-check.mjs"
+    - "!scripts/setup.sh"
+  path_instructions:
+    - path: "**"
+      instructions: |
+        - このリポジトリの PR は Claude のエージェントが作り、CI が緑なら人の確認なしにマージされる。
+          だから、動きの誤り・データが壊れる・セキュリティ・テストや検査の抜けを優先して指摘する。
+        - 好みの書き方・言い回し・細かい整形は指摘しない（整形とリンターは CI が見る）。
+        - 指摘には、どの入力・どの手順でどう壊れるかを1〜2文で書く。たどれない推測は書かない。
+        - コメントや画面の文言の言い回し・言語を変える提案はしない（言葉選びは持ち主が決めている）。
+chat:
+  # エージェントが理由を返すたびに返事をしない（呼ばれたときだけ答える）
+  auto_reply: false
