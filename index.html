@@ -1854,7 +1854,7 @@ function play() {
     </header>
     ${showTip ? `<div class="tip"><b>今日のきほん：${tip[0]}</b><br>${tip[1]}</div>` : ""}
     <div class="ad ${isAd ? MCLS[P.media] || "m0" : "act"}" id="card">
-      <div class="bar"><span>${isAd ? "📰" : "❄️"} ${esc(P.media)}</span><span>${P.type === "act" ? "どれのこと？" : "どれ？"}</span></div>
+      <div class="bar"><span>${isAd ? "📰" : "⛰️"} ${esc(P.media)}</span><span>${P.type === "act" ? "どれのこと？" : "どれ？"}</span></div>
       ${P.svg ? `<div class="sky">${P.svg}</div>` : ""}
       <p class="sit" data-a11y-say>${esc(P.q)}</p>
       ${isAd ? `<p class="q" id="ask" data-a11y-say>${esc(P.q)}</p>` : ""}
