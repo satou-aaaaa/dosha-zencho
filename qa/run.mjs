@@ -460,6 +460,7 @@ try {
     check("まちがえたその時に復習へ入る（解き終えずにやめても残る。2026-11-11 CodeRabbit）", await q.evaluate(() => { const d = JSON.parse(localStorage.getItem("dsz-depth") || "{}"); return !!(d.rv && d.rv[__nm.cur().tag]); }));
     await q.click(`.ch[data-j="${await ansIdx(q)}"]`);
     check("正解すると、2段目「きっかけは？」が3つ出る（押せる所は44px以上）", await q.locator(".why button").count() === 3 && await q.locator(".verdict").count() === 0 && (await q.$$eval(".why button", (b) => b.every((x) => Math.round(x.getBoundingClientRect().height) >= 44))));
+    check("2段目の3つは1列に並ぶ（2列だと3つ目だけ半分の幅で孤立する。2026-12-26 遊んで見つけた）", await q.$$eval(".why button", (b) => new Set(b.map((x) => Math.round(x.getBoundingClientRect().width))).size === 1));
     check("2段目の読み上げは、2段目の問いと3つの選び肢だけ（1段目の選び肢を読まない。funka-level #1 の CodeRabbit）", await q.evaluate(() => { const e = [...document.querySelectorAll("[data-a11y-say]")]; return e.length === 4 && e[0].textContent.includes("きっかけ") && e.slice(1).every((x) => x.matches(".why button")); }));
     check("2段目の間は、1段目の選び肢は押せない", await q.evaluate(() => [...document.querySelectorAll(".ch")].every((b) => b.disabled)));
     await q.reload(); await q.waitForTimeout(150); await q.evaluate(() => __nm.play("p"));
@@ -474,6 +475,7 @@ try {
     await q.reload(); await q.waitForTimeout(150); await q.evaluate(() => __nm.play("p"));
     check("2段目のヒントで消した目安は、閉じて開き直しても消えたまま（ヒントも押せないまま）", await q.locator(".why button:disabled").count() === ng1 && ng1 >= 1 && await q.locator("#hint:disabled").count() === 1 && (await q.textContent("#hintbox")).includes("消しました"));
     await why(q); await q.waitForSelector(".verdict");
+    check("見抜いた画面に「おぼえ方」（なぜそう分かるか）が出る（正解の理由が「〜の前ぶれです」だけで終わらない）", (await q.textContent(".verdict")).includes("おぼえ方："));
     const m0 = await q.evaluate(() => __nm.load().runs.p.res[0].m);
     check("★は1段目と2段目のまちがい・ヒントを合わせて数える（1＋1＋1＝3）", m0 === 3, m0);
     check("見抜いた画面に、わけと、自信ありでまちがえたことが出る", (await q.textContent(".verdict")).includes(G.GROUPS[G.make("mikake|dp1").grp].name) && (await q.textContent(".verdict")).includes("自信ありでまちがえた"));
